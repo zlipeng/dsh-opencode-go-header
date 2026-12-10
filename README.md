@@ -93,14 +93,18 @@ that `next()`'s return value is passed through.
 
 ## Publishing
 
-`.github/workflows/publish.yml` publishes on every `v*` tag push:
+`.github/workflows/publish.yml` publishes on every `v*` tag push through npm
+[trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC), so no
+npm token is stored in the repository:
 
-1. Store an npm automation token as the repository secret `NPM_TOKEN`.
+1. On npmjs.com, configure a trusted publisher for this package: repository
+   `zlipeng/dsh-opencode-go-header`, workflow `publish.yml`.
 2. Bump `version` in `package.json`.
-3. Push the matching tag, e.g. `git tag v0.1.1 && git push origin v0.1.1`.
+3. Push the matching tag, e.g. `git tag v0.1.2 && git push origin v0.1.2`.
 
 The workflow fails when the tag does not match the package version, and runs
-`npm test` before `npm publish`.
+`npm test` before `npm publish --provenance`. Provenance requires the public
+GitHub repository and the `id-token: write` permission the workflow declares.
 
 ## Limits
 
