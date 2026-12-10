@@ -2,10 +2,6 @@
 
 A DeepSeek Harness plugin that adds the `x-opencode-session` header to OpenCode Go inference requests.
 
-Published on npm as **`dsh-opencode-go-header`**; the repository keeps its original name
-[`dsh-opencode-session`](https://github.com/zlipeng/dsh-opencode-session) because that npm name is
-already taken by an unrelated package.
-
 ## Why
 
 The OpenCode Go gateway rejects requests without `x-opencode-session`
@@ -33,7 +29,7 @@ The bundle is a plain ES module with no build step.
 - **From this repository** (network install, always the latest commit):
 
   ```text
-  github:zlipeng/dsh-opencode-session
+  github:zlipeng/dsh-opencode-go-header
   ```
 
 In DSH, use **Plugins** > **Add plugin** with that spec, or install it through

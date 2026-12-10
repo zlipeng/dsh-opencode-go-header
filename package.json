@@ -7,13 +7,13 @@
   "author": {
     "name": "zlipeng"
   },
-  "homepage": "https://github.com/zlipeng/dsh-opencode-session#readme",
+  "homepage": "https://github.com/zlipeng/dsh-opencode-go-header#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zlipeng/dsh-opencode-session.git"
+    "url": "git+https://github.com/zlipeng/dsh-opencode-go-header.git"
   },
   "bugs": {
-    "url": "https://github.com/zlipeng/dsh-opencode-session/issues"
+    "url": "https://github.com/zlipeng/dsh-opencode-go-header/issues"
   },
   "keywords": [
     "dsh",
