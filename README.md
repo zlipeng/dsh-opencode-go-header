@@ -1,6 +1,10 @@
-# dsh-opencode-session
+# dsh-opencode-go-header
 
 A DeepSeek Harness plugin that adds the `x-opencode-session` header to OpenCode Go inference requests.
+
+Published on npm as **`dsh-opencode-go-header`**; the repository keeps its original name
+[`dsh-opencode-session`](https://github.com/zlipeng/dsh-opencode-session) because that npm name is
+already taken by an unrelated package.
 
 ## Why
 
@@ -20,16 +24,21 @@ session id.
 
 The bundle is a plain ES module with no build step.
 
-- **From this repository** (network install):
+- **From npm**:
+
+  ```text
+  dsh-opencode-go-header
+  ```
+
+- **From this repository** (network install, always the latest commit):
 
   ```text
   github:zlipeng/dsh-opencode-session
   ```
 
-  In DSH, use **Plugins** > **Add plugin** with that spec, or install it
-  through `plugin_manager` `install_bundle` with the same spec as `target`.
-
-- **From a local checkout**: point the same action at the package directory.
+In DSH, use **Plugins** > **Add plugin** with that spec, or install it through
+`plugin_manager` `install_bundle` with the same spec as `target`. A local
+checkout works the same way by pointing at its directory.
 
 A restart of the DSH host loads the new JavaScript generation.
 
@@ -79,12 +88,23 @@ active: the plugin overrides it with the real per-conversation id.
 ## Test
 
 ```sh
-node --test
+npm test
 ```
 
 The suite exercises the waterfall listener directly: session id injection,
 override of a static header, the auxiliary fallback, the host filter, and
 that `next()`'s return value is passed through.
+
+## Publishing
+
+`.github/workflows/publish.yml` publishes on every `v*` tag push:
+
+1. Store an npm automation token as the repository secret `NPM_TOKEN`.
+2. Bump `version` in `package.json`.
+3. Push the matching tag, e.g. `git tag v0.1.1 && git push origin v0.1.1`.
+
+The workflow fails when the tag does not match the package version, and runs
+`npm test` before `npm publish`.
 
 ## Limits
 
