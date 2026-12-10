@@ -4,6 +4,29 @@
   "private": true,
   "type": "module",
   "description": "Adds the per-conversation x-opencode-session header to OpenCode Go inference requests.",
+  "license": "MIT",
+  "author": {
+    "name": "zlipeng"
+  },
+  "homepage": "https://github.com/zlipeng/dsh-opencode-session#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zlipeng/dsh-opencode-session.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zlipeng/dsh-opencode-session/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "opencode",
+    "opencode-go",
+    "pi-ai"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
@@ -14,8 +37,12 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
+  "scripts": {
+    "test": "node --test"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
